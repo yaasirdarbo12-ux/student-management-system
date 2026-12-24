@@ -4,10 +4,1018 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Management System Pro</title>
-  <!-- Full content is the complete pro version previously created. For length, this is a placeholder in this simulation; in real execution the full 31KB HTML would be passed. -->
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== LOGIN SCREEN ===== */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      padding: 20px;
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px 36px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .login-box h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .login-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .login-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-box button:hover { background: var(--primary-dark); }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    .setup-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.4;
+    }
+
+    /* ===== MAIN APP ===== */
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 18px 26px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.25);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #047857; }
+
+    .btn-danger { background: var(--danger); color: white; padding: 5px 10px; font-size: 0.78rem; }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .btn-warning { background: var(--warning); color: white; padding: 5px 10px; font-size: 0.78rem; }
+    .btn-warning:hover { background: #b45309; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.55);
+      color: white;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+    .btn-ghost {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: #cbd5e1; }
+
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-card .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 340px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .search-wrap::before {
+      content: "🔍";
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    thead { background: var(--primary-dark); color: white; }
+
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th:hover { background: #1e3a8a; }
+    th .sort { margin-left: 3px; opacity: 0.4; font-size: 0.72rem; }
+    th.active .sort { opacity: 1; }
+
+    tbody tr:hover { background: #f8fafc; }
+    .actions { white-space: nowrap; }
+
+    .empty {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+      justify-content: flex-end;
+    }
+
+    .grade-row {
+      display: grid;
+      grid-template-columns: 1fr 90px;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: end;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1e293b;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.ok { background: var(--success); }
+    .toast.err { background: var(--danger); }
+
+    #csvImport { display: none; }
+
+    /* Print styles */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+      }
+      .no-print { display: none !important; }
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 12px; }
+      header { padding: 14px 16px; }
+      header h1 { font-size: 1.2rem; }
+      .card { padding: 16px; }
+      th, td { padding: 9px 7px; font-size: 0.8rem; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Student Management System</h1>
-  <p>Please use the full file from the artifacts. The complete version includes login, grades, print, etc.</p>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <h1>📚 Student Manager</h1>
+      <p id="loginSubtitle">Enter password to continue</p>
+      <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" />
+      <button onclick="handleLogin()">Login</button>
+      <div class="login-error" id="loginError"></div>
+      <div class="setup-note" id="setupNote">
+        First time? Enter any password to set it up.<br>
+        Default suggestion: <strong>admin123</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APP ========== -->
+  <div id="mainApp" class="app hidden">
+    <header class="no-print">
+      <h1>📚 Student Management System</h1>
+      <div class="header-right">
+        <span class="stat-badge" id="totalBadge">0 students</span>
+        <button class="btn btn-outline" onclick="exportCSV()">⬇ Export</button>
+        <button class="btn btn-outline" onclick="document.getElementById('csvImport').click()">⬆ Import</button>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+        <input type="file" id="csvImport" accept=".csv" onchange="importCSV(event)" />
+      </div>
+    </header>
+
+    <div class="stats no-print" id="statsRow">
+      <div class="stat-card">
+        <div class="num" id="statTotal">0</div>
+        <div class="label">Total Students</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="statClasses">0</div>
+        <div class="label">Classes</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="statAvgAge">–</div>
+        <div class="label">Avg Age</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="statAvgMarks">–</div>
+        <div class="label">Avg Marks</div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="card no-print">
+      <h2 id="formTitle">➕ Add New Student</h2>
+      <form id="studentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Roll Number *</label>
+            <input type="text" id="roll" placeholder="101" required />
+          </div>
+          <div class="form-group">
+            <label>Class / Grade *</label>
+            <input type="text" id="className" placeholder="10-A" required />
+          </div>
+          <div class="form-group">
+            <label>Age *</label>
+            <input type="number" id="age" placeholder="15" min="5" max="30" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="9876543210" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+          <button type="button" class="btn btn-ghost hidden" id="cancelBtn" onclick="resetForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Table -->
+    <div class="card no-print">
+      <div class="toolbar">
+        <h2 style="margin:0;">Student List</h2>
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Search name, roll, class..." oninput="render()" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-key="roll" onclick="sortBy('roll')">Roll <span class="sort">↕</span></th>
+              <th data-key="name" onclick="sortBy('name')">Name <span class="sort">↕</span></th>
+              <th data-key="className" onclick="sortBy('className')">Class <span class="sort">↕</span></th>
+              <th data-key="age" onclick="sortBy('age')">Age <span class="sort">↕</span></th>
+              <th data-key="avgMarks" onclick="sortBy('avgMarks')">Avg Marks <span class="sort">↕</span></th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div id="emptyMsg" class="empty hidden">No students yet. Add your first student above!</div>
+    </div>
+  </div>
+
+  <!-- Grades Modal -->
+  <div id="gradesModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3 id="gradesTitle">Manage Grades</h3>
+      <div id="gradesList"></div>
+      <div class="grade-row" style="margin-top:14px;">
+        <div class="form-group" style="margin:0;">
+          <label>Subject</label>
+          <input type="text" id="newSubject" placeholder="e.g. Mathematics" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>Marks</label>
+          <input type="number" id="newMarks" placeholder="85" min="0" max="100" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeGradesModal()">Close</button>
+        <button class="btn btn-primary" onclick="addGrade()">Add Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Area (hidden until print) -->
+  <div id="printArea" class="hidden"></div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ========== Auth ==========
+    const AUTH_KEY = 'sms_auth_pass';
+    const SESSION_KEY = 'sms_logged_in';
+
+    function isLoggedIn() {
+      return sessionStorage.getItem(SESSION_KEY) === '1';
+    }
+
+    function handleLogin() {
+      const pass = document.getElementById('loginPass').value;
+      const stored = localStorage.getItem(AUTH_KEY);
+      const err = document.getElementById('loginError');
+
+      if (!pass) {
+        err.textContent = 'Please enter a password';
+        return;
+      }
+
+      if (!stored) {
+        // First time setup
+        localStorage.setItem(AUTH_KEY, pass);
+        sessionStorage.setItem(SESSION_KEY, '1');
+        showApp();
+        toast('Password set successfully!');
+      } else if (pass === stored) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        showApp();
+      } else {
+        err.textContent = 'Incorrect password';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPass').value = '';
+      document.getElementById('loginError').textContent = '';
+    }
+
+    function showApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      render();
+    }
+
+    // Enter key on login
+    document.getElementById('loginPass').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleLogin();
+    });
+
+    // ========== Data ==========
+    let students = JSON.parse(localStorage.getItem('sms_students_v2') || '[]');
+    let editIdx = null;
+    let gradesIdx = null;
+    let sortKey = null;
+    let sortAsc = true;
+
+    const $ = id => document.getElementById(id);
+
+    function save() {
+      localStorage.setItem('sms_students_v2', JSON.stringify(students));
+    }
+
+    function toast(msg, type = 'ok') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = `toast ${type} show`;
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function esc(str) {
+      const d = document.createElement('div');
+      d.textContent = str ?? '';
+      return d.innerHTML;
+    }
+
+    function getAvgMarks(s) {
+      if (!s.grades || s.grades.length === 0) return null;
+      const sum = s.grades.reduce((a, g) => a + Number(g.marks), 0);
+      return +(sum / s.grades.length).toFixed(1);
+    }
+
+    // ========== Stats ==========
+    function updateStats() {
+      const total = students.length;
+      $('totalBadge').textContent = `${total} student${total !== 1 ? 's' : ''}`;
+      $('statTotal').textContent = total;
+
+      const classes = new Set(students.map(s => s.className));
+      $('statClasses').textContent = classes.size;
+
+      if (total === 0) {
+        $('statAvgAge').textContent = '–';
+        $('statAvgMarks').textContent = '–';
+      } else {
+        const avgAge = students.reduce((sum, s) => sum + Number(s.age), 0) / total;
+        $('statAvgAge').textContent = avgAge.toFixed(1);
+
+        const withMarks = students.filter(s => s.grades && s.grades.length > 0);
+        if (withMarks.length === 0) {
+          $('statAvgMarks').textContent = '–';
+        } else {
+          const allAvgs = withMarks.map(getAvgMarks);
+          const overall = allAvgs.reduce((a, b) => a + b, 0) / allAvgs.length;
+          $('statAvgMarks').textContent = overall.toFixed(1);
+        }
+      }
+    }
+
+    // ========== Render ==========
+    function getList() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      let list = students.map(s => ({ ...s, avgMarks: getAvgMarks(s) }));
+
+      if (q) {
+        list = list.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.roll.toLowerCase().includes(q) ||
+          s.className.toLowerCase().includes(q) ||
+          (s.email && s.email.toLowerCase().includes(q))
+        );
+      }
+
+      if (sortKey) {
+        list.sort((a, b) => {
+          let va = a[sortKey] ?? '';
+          let vb = b[sortKey] ?? '';
+          if (sortKey === 'age' || sortKey === 'avgMarks') {
+            va = Number(va) || 0;
+            vb = Number(vb) || 0;
+          } else {
+            va = String(va).toLowerCase();
+            vb = String(vb).toLowerCase();
+          }
+          if (va < vb) return sortAsc ? -1 : 1;
+          if (va > vb) return sortAsc ? 1 : -1;
+          return 0;
+        });
+      }
+      return list;
+    }
+
+    function render() {
+      const list = getList();
+      const tbody = $('tbody');
+      tbody.innerHTML = '';
+
+      document.querySelectorAll('th[data-key]').forEach(th => {
+        const active = th.dataset.key === sortKey;
+        th.classList.toggle('active', active);
+        th.querySelector('.sort').textContent = active ? (sortAsc ? '↑' : '↓') : '↕';
+      });
+
+      if (list.length === 0) {
+        document.querySelector('table').style.display = 'none';
+        $('emptyMsg').classList.remove('hidden');
+        $('emptyMsg').textContent = $('searchInput').value.trim()
+          ? 'No students match your search.'
+          : 'No students yet. Add your first student above!';
+      } else {
+        document.querySelector('table').style.display = 'table';
+        $('emptyMsg').classList.add('hidden');
+
+        list.forEach(s => {
+          const idx = students.findIndex(st => st.roll === s.roll && st.name === s.name);
+          const avg = s.avgMarks !== null ? s.avgMarks : '–';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${esc(s.roll)}</td>
+            <td>${esc(s.name)}</td>
+            <td>${esc(s.className)}</td>
+            <td>${esc(s.age)}</td>
+            <td>${avg}</td>
+            <td>${esc(s.email || '–')}</td>
+            <td class="actions">
+              <button class="btn btn-warning btn-sm" onclick="editStudent(${idx})">Edit</button>
+              <button class="btn btn-primary btn-sm" onclick="openGrades(${idx})">Grades</button>
+              <button class="btn btn-ghost btn-sm" onclick="printStudent(${idx})">Print</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteStudent(${idx})">Del</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+      updateStats();
+    }
+
+    // ========== Form ==========
+    $('studentForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const student = {
+        name: $('name').value.trim(),
+        roll: $('roll').value.trim(),
+        className: $('className').value.trim(),
+        age: $('age').value,
+        email: $('email').value.trim(),
+        phone: $('phone').value.trim(),
+        grades: editIdx !== null ? (students[editIdx].grades || []) : []
+      };
+
+      const dup = students.findIndex((s, i) =>
+        s.roll.toLowerCase() === student.roll.toLowerCase() && i !== editIdx
+      );
+      if (dup !== -1) {
+        toast('Roll number already exists!', 'err');
+        return;
+      }
+
+      if (editIdx === null) {
+        students.push(student);
+        toast('Student added!');
+      } else {
+        students[editIdx] = student;
+        toast('Student updated!');
+      }
+
+      save();
+      resetForm();
+      render();
+    });
+
+    function editStudent(idx) {
+      const s = students[idx];
+      editIdx = idx;
+      $('name').value = s.name;
+      $('roll').value = s.roll;
+      $('className').value = s.className;
+      $('age').value = s.age;
+      $('email').value = s.email || '';
+      $('phone').value = s.phone || '';
+      $('formTitle').textContent = '✏️ Edit Student';
+      $('submitBtn').textContent = 'Update Student';
+      $('cancelBtn').classList.remove('hidden');
+      document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteStudent(idx) {
+      if (!confirm(`Delete "${students[idx].name}"?`)) return;
+      students.splice(idx, 1);
+      save();
+      if (editIdx === idx) resetForm();
+      else if (editIdx !== null && editIdx > idx) editIdx--;
+      render();
+      toast('Student deleted');
+    }
+
+    function resetForm() {
+      $('studentForm').reset();
+      editIdx = null;
+      $('formTitle').textContent = '➕ Add New Student';
+      $('submitBtn').textContent = 'Add Student';
+      $('cancelBtn').classList.add('hidden');
+    }
+
+    // ========== Grades ==========
+    function openGrades(idx) {
+      gradesIdx = idx;
+      const s = students[idx];
+      $('gradesTitle').textContent = `Grades – ${s.name} (${s.roll})`;
+      renderGradesList();
+      $('gradesModal').classList.remove('hidden');
+      $('newSubject').value = '';
+      $('newMarks').value = '';
+    }
+
+    function renderGradesList() {
+      const s = students[gradesIdx];
+      const list = $('gradesList');
+      if (!s.grades || s.grades.length === 0) {
+        list.innerHTML = '<p style="color:#64748b;font-size:0.9rem;">No grades yet. Add subjects below.</p>';
+        return;
+      }
+      list.innerHTML = s.grades.map((g, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+          <span><strong>${esc(g.subject)}</strong> — ${g.marks}/100</span>
+          <button class="btn btn-danger btn-sm" onclick="removeGrade(${i})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function addGrade() {
+      const subject = $('newSubject').value.trim();
+      const marks = $('newMarks').value;
+      if (!subject || marks === '') {
+        toast('Enter subject and marks', 'err');
+        return;
+      }
+      if (!students[gradesIdx].grades) students[gradesIdx].grades = [];
+      students[gradesIdx].grades.push({ subject, marks: Number(marks) });
+      save();
+      renderGradesList();
+      render();
+      $('newSubject').value = '';
+      $('newMarks').value = '';
+      toast('Grade added');
+    }
+
+    function removeGrade(i) {
+      students[gradesIdx].grades.splice(i, 1);
+      save();
+      renderGradesList();
+      render();
+    }
+
+    function closeGradesModal() {
+      $('gradesModal').classList.add('hidden');
+      gradesIdx = null;
+    }
+
+    // ========== Print ==========
+    function printStudent(idx) {
+      const s = students[idx];
+      const avg = getAvgMarks(s);
+      const gradesHtml = (s.grades && s.grades.length)
+        ? s.grades.map(g => `<tr><td>${esc(g.subject)}</td><td>${g.marks}</td></tr>`).join('')
+        : '<tr><td colspan="2">No grades recorded</td></tr>';
+
+      $('printArea').innerHTML = `
+        <div style="font-family:Segoe UI,sans-serif;max-width:600px;margin:0 auto;">
+          <h1 style="text-align:center;color:#1d4ed8;margin-bottom:4px;">Student Report Card</h1>
+          <p style="text-align:center;color:#64748b;margin-bottom:24px;">Generated on ${new Date().toLocaleDateString()}</p>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;width:35%;"><strong>Name</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${esc(s.name)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Roll Number</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${esc(s.roll)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Class</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${esc(s.className)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Age</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${esc(s.age)}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Email</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${esc(s.email || '–')}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Phone</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${esc(s.phone || '–')}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #e2e8f0;"><strong>Average Marks</strong></td><td style="padding:8px;border:1px solid #e2e8f0;">${avg !== null ? avg : '–'}</td></tr>
+          </table>
+          <h3 style="margin-bottom:10px;">Subject Marks</h3>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="background:#1e40af;color:white;"><th style="padding:8px;text-align:left;">Subject</th><th style="padding:8px;text-align:left;">Marks</th></tr></thead>
+            <tbody>${gradesHtml}</tbody>
+          </table>
+        </div>
+      `;
+      $('printArea').classList.remove('hidden');
+      window.print();
+      setTimeout(() => $('printArea').classList.add('hidden'), 500);
+    }
+
+    // ========== Sort / Export / Import ==========
+    function sortBy(key) {
+      if (sortKey === key) sortAsc = !sortAsc;
+      else { sortKey = key; sortAsc = true; }
+      render();
+    }
+
+    function exportCSV() {
+      if (students.length === 0) { toast('No data to export', 'err'); return; }
+      const headers = ['Roll', 'Name', 'Class', 'Age', 'Email', 'Phone', 'Avg Marks'];
+      const rows = students.map(s => [
+        s.roll, s.name, s.className, s.age, s.email || '', s.phone || '', getAvgMarks(s) ?? ''
+      ]);
+      const csv = [headers, ...rows]
+        .map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `students_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('CSV downloaded!');
+    }
+
+    function importCSV(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+          if (lines.length < 2) { toast('CSV empty', 'err'); return; }
+          const newOnes = [];
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCSVLine(lines[i]);
+            if (cols.length < 4) continue;
+            const [roll, name, className, age, email = '', phone = ''] = cols;
+            if (!roll || !name) continue;
+            if (students.some(s => s.roll.toLowerCase() === roll.toLowerCase())) continue;
+            newOnes.push({
+              roll: roll.trim(), name: name.trim(), className: className.trim(),
+              age: age.trim(), email: email.trim(), phone: phone.trim(), grades: []
+            });
+          }
+          if (newOnes.length === 0) toast('No new students (duplicates skipped)', 'err');
+          else {
+            students.push(...newOnes);
+            save();
+            render();
+            toast(`Imported ${newOnes.length} student(s)!`);
+          }
+        } catch { toast('Failed to parse CSV', 'err'); }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i+1] === '"') { current += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current); current = '';
+        } else current += ch;
+      }
+      result.push(current);
+      return result;
+    }
+
+    // ========== Init ==========
+    if (isLoggedIn()) {
+      showApp();
+    } else {
+      // Show setup note only if no password set yet
+      if (localStorage.getItem(AUTH_KEY)) {
+        document.getElementById('setupNote').style.display = 'none';
+        document.getElementById('loginSubtitle').textContent = 'Enter your password';
+      }
+    }
+  </script>
 </body>
 </html>
